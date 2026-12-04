@@ -74,7 +74,20 @@ button.sales-total:hover{background:#400d15}
 .sales-copy-feedback,.sales-dialog-note{font-size:13px}
 .sales-copy-feedback:empty{display:none}
 .sales-dialog-note{text-align:center;margin:18px 0 0}
-</style></head><body><header><strong>CINEFLIX</strong><a href="./index.html">← Voltar ao site</a></header><main><div class="admin-headline"><h1>👑 Administração</h1><button type="button" id="salesTotal" class="sales-total hidden" aria-haspopup="dialog" aria-controls="salesDialog" aria-label="Abrir minhas vendas" title="Ver minhas vendas"><span class="sales-icon" aria-hidden="true">💰</span><span class="sales-info"><span class="sales-label">Minhas vendas</span><strong id="salesValue">R$ 0,00</strong><span class="sales-pending" id="salesStatus">Aguardando integração</span></span><span class="sales-chevron" aria-hidden="true">›</span></button><span id="onlineCount" class="online-count hidden" aria-live="polite" title="Contas Google com atividade nos últimos 3 minutos"><span class="dot"></span><span class="value" id="onlineValue">—</span> online</span></div><dialog id="salesDialog" class="sales-dialog" aria-labelledby="salesDialogTitle">
+.account-menu{position:relative}
+.account-menu summary{cursor:pointer;list-style:none;display:grid;place-items:center;width:44px;height:44px;font-size:22px}
+.account-menu summary::-webkit-details-marker{display:none}
+.account-menu nav{position:absolute;right:0;z-index:10;background:#21232e;border:1px solid #424553;border-radius:10px;padding:5px}
+.account-menu button{display:block;width:100%;text-align:left;background:transparent;margin:0}
+#teamDialog{width:min(92vw,480px);max-height:85dvh;overflow:auto;padding:12px;border:1px solid #424553;border-radius:14px;background:#191b25;color:white}
+#teamDialog::backdrop{background:#000a}
+#teamDialog>form{text-align:right}
+#teamDialog #teamBox{border:0;margin:0}
+</style></head><body><header><strong>CINEFLIX</strong><a href="./index.html">← Voltar ao site</a><details id="accountMenu" class="account-menu hidden">
+<summary aria-label="Menu da conta">⋯</summary>
+<nav aria-label="Opções da conta"><button type="button" id="openTeam" class="hidden" aria-haspopup="dialog">Administradores</button><button type="button" id="logout">Sair</button></nav>
+</details></header>
+<dialog id="teamDialog" aria-labelledby="teamTitle"><form method="dialog"><button aria-label="Fechar administradores">Fechar</button></form><section class="box" id="teamBox"><h2 id="teamTitle">👑 Gerenciar administradores</h2><div class="team-row"><div><strong>Vinícios</strong><small>Proprietário • acesso permanente</small><span class="team-presence" id="ownerPresence">Offline</span></div><span class="owner-tag">👑 Dono</span></div><h3>🛡️ Administradores</h3><div id="teamList"></div><p id="teamListState" class="team-state" role="status"></p><details class="team-add-details"><summary>＋ Adicionar administrador</summary><form id="teamForm"><div class="row"><label>Nome do administrador<input id="teamName" maxlength="80" required autocomplete="off" placeholder="Nome"></label><label>E-mail da conta Google<input id="teamEmail" type="email" maxlength="254" required autocomplete="off" placeholder="exemplo@gmail.com"></label></div><button id="teamAdd" type="submit">+ Adicionar administrador</button><p class="help">A conta Google informada poderá editar o catálogo depois de entrar. Somente o dono pode adicionar ou remover administradores.</p><p id="teamStatus" class="status" role="status"></p></form></details></section></dialog><main><div class="admin-headline"><h1>👑 Administração</h1><button type="button" id="salesTotal" class="sales-total hidden" aria-haspopup="dialog" aria-controls="salesDialog" aria-label="Abrir minhas vendas" title="Ver minhas vendas"><span class="sales-icon" aria-hidden="true">💰</span><span class="sales-info"><span class="sales-label">Minhas vendas</span><strong id="salesValue">R$ 0,00</strong><span class="sales-pending" id="salesStatus">Aguardando integração</span></span><span class="sales-chevron" aria-hidden="true">›</span></button><span id="onlineCount" class="online-count hidden" aria-live="polite" title="Contas Google com atividade nos últimos 3 minutos"><span class="dot"></span><span class="value" id="onlineValue">—</span> online</span></div><dialog id="salesDialog" class="sales-dialog" aria-labelledby="salesDialogTitle">
   <div class="sales-dialog-head"><h2 id="salesDialogTitle">Minhas vendas</h2><button type="button" id="closeSalesDialog" aria-label="Fechar painel">×</button></div>
   <div class="sales-ticket"><p>Total de vendas confirmadas</p><strong id="salesDialogTotal">R$ 0,00</strong></div>
   <section class="sales-owner">
@@ -84,7 +97,7 @@ button.sales-total:hover{background:#400d15}
     <p id="salesCopyFeedback" class="sales-copy-feedback" role="status"></p>
   </section>
   <p class="sales-dialog-note">Aguardando integração com o Mercado Pago.</p>
-</dialog><section id="accessLog" class="access-log hidden" aria-labelledby="accessTitle"><h2 id="accessTitle">👥 Histórico de acessos</h2><label for="accessDay">Dia dos acessos<input id="accessDay" type="date"></label><p class="help">Um registro por pessoa a cada dia, com a última atividade. Horário de Brasília. Online = atividade nos últimos 3 minutos.</p><p id="accessState" role="status"></p><div id="accessMessages" class="access-messages" aria-label="Pessoas que acessaram"></div></section><p>Adicione filmes, séries e animes. Cada série ou anime pode ter temporadas e episódios publicados aos poucos.</p><section class="box" id="loginBox"><h2>Entrar como administrador</h2><p>Utilize a conta Google autorizada para administrar o catálogo.</p><button id="login">Entrar com Google</button><p id="loginState" class="status" role="status"></p></section><div id="protected" class="hidden"><section class="box"><span id="who"></span> <button class="alt" id="logout">Sair</button></section><section class="box hidden" id="teamBox"><h2>👑 Gerenciar administradores</h2><div class="team-row"><div><strong>Vinícios</strong><small>Proprietário • acesso permanente</small><span class="team-presence" id="ownerPresence">Offline</span></div><span class="owner-tag">👑 Dono</span></div><h3>🛡️ Administradores</h3><div id="teamList"></div><p id="teamListState" class="team-state" role="status"></p><details class="team-add-details"><summary>＋ Adicionar administrador</summary><form id="teamForm"><div class="row"><label>Nome do administrador<input id="teamName" maxlength="80" required autocomplete="off" placeholder="Nome"></label><label>E-mail da conta Google<input id="teamEmail" type="email" maxlength="254" required autocomplete="off" placeholder="exemplo@gmail.com"></label></div><button id="teamAdd" type="submit">+ Adicionar administrador</button><p class="help">A conta Google informada poderá editar o catálogo depois de entrar. Somente o dono pode adicionar ou remover administradores.</p><p id="teamStatus" class="status" role="status"></p></form></details></section><section class="box hidden" id="vipRequestsBox">
+</dialog><section id="accessLog" class="access-log hidden" aria-labelledby="accessTitle"><h2 id="accessTitle">👥 Histórico de acessos</h2><label for="accessDay">Dia dos acessos<input id="accessDay" type="date"></label><p class="help">Um registro por pessoa a cada dia, com a última atividade. Horário de Brasília. Online = atividade nos últimos 3 minutos.</p><p id="accessState" role="status"></p><div id="accessMessages" class="access-messages" aria-label="Pessoas que acessaram"></div></section><p>Adicione filmes, séries e animes. Cada série ou anime pode ter temporadas e episódios publicados aos poucos.</p><section class="box" id="loginBox"><h2>Entrar como administrador</h2><p>Utilize a conta Google autorizada para administrar o catálogo.</p><button id="login">Entrar com Google</button><p id="loginState" class="status" role="status"></p></section><div id="protected" class="hidden"><section class="box hidden" id="vipRequestsBox">
 <h2>📩 Solicitações de assinatura VIP</h2>
 <p class="help">Pedidos enviados voluntariamente por contas Google conectadas. Apenas o dono deve ver os dados. Confirme qualquer pagamento antes de conceder VIP; este formulário não faz cobrança nem libera acesso.</p>
 <p id="vipRequestsStatus" class="status" role="status">Aguardando solicitações...</p>
@@ -100,6 +113,11 @@ function getGenres(x){const raw=x.generos??x.genero??[];return [...new Set((Arra
 for(const genre of GENRES){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='generos';input.value=genre;label.append(input,document.createTextNode(genre));$('genreOptions').append(label)}
 const safe=x=>{if(!x)return true;try{return new URL(x).protocol==='https:'}catch{return false}};
 $('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('loginState').textContent='Erro no login: '+e.code}};$('logout').onclick=()=>signOut(auth);
+$('openTeam').onclick=()=>{
+ if(!hasAccess||auth.currentUser?.uid!==ADMIN_UID)return;
+ $('accountMenu').open=false;
+ $('teamDialog').showModal();
+};
 
 // Fonte financeira pendente: somente valores confirmados pelo servidor devem alimentar este total.
 let confirmedSalesCents=0;
@@ -212,22 +230,25 @@ function showAccess(u,allowed){
  hasAccess=allowed;
  $('loginBox').classList.toggle('hidden',allowed);
  $('protected').classList.toggle('hidden',!allowed);
- $('teamBox').classList.toggle('hidden',!owner);$('freeVipBox').classList.toggle('hidden',!owner||!allowed);$('vipRequestsBox').classList.toggle('hidden',!owner||!allowed);
+ $('openTeam').classList.toggle('hidden',!owner||!allowed);$('freeVipBox').classList.toggle('hidden',!owner||!allowed);$('vipRequestsBox').classList.toggle('hidden',!owner||!allowed);
  $('salesTotal').classList.toggle('hidden',!owner||!allowed);
  if(owner&&allowed)startOnlineCount();else endOnlineCount();
  $('loginState').textContent=!allowed?'Essa conta Google não está autorizada. Peça ao dono Vinícios para adicionar seu e-mail.':'';
  if(stop){stop();stop=null}
  if(!allowed){records.clear();$('list').replaceChildren();return}
- $('who').textContent=(owner?'👑 Dono: Vinícios':'🛡️ Administrador: '+(u.displayName||'Conta Google'))+' • '+(u.email||'');
+
  stop=onSnapshot(ref,snap=>{records.clear();snap.forEach(d=>records.set(d.id,d.data()));renderCatalog()},e=>$('listStatus').textContent='Erro ao carregar catálogo: '+e.code);
 }
 onAuthStateChanged(auth,u=>{
  if($('salesDialog').open)$('salesDialog').close();
+ $('accountMenu').open=false;
+ $('accountMenu').classList.toggle('hidden',!u);
+ if($('teamDialog').open)$('teamDialog').close();
  startVisitorPresence(u);
  const token=++sessionToken;
  if(stop){stop();stop=null}if(stopRole){stopRole();stopRole=null}if(stopTeam){stopTeam();stopTeam=null}if(stopFreeVip){stopFreeVip();stopFreeVip=null}if(stopVipRequests){stopVipRequests();stopVipRequests=null}
  hasAccess=false;endOnlineCount();records.clear();$('list').replaceChildren();
- $('protected').classList.add('hidden');$('teamBox').classList.add('hidden');$('freeVipBox').classList.add('hidden');$('vipRequestsBox').classList.add('hidden');$('salesTotal').classList.add('hidden');
+ $('protected').classList.add('hidden');$('openTeam').classList.add('hidden');$('freeVipBox').classList.add('hidden');$('vipRequestsBox').classList.add('hidden');$('salesTotal').classList.add('hidden');
  if(!u){$('loginBox').classList.remove('hidden');$('loginState').textContent='';return}
  if(u.uid===ADMIN_UID){
   showAccess(u,true);
