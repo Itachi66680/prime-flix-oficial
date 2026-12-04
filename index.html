@@ -797,7 +797,22 @@ function paint(){
   }
  }
 }
-for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(v=>v.classList.toggle('on',v===b));paint();if(tab==='pesquisar')$('search').focus();window.scrollTo({top:0,behavior:'smooth'})};$('search').oninput=paint;$('heroExplore').onclick=()=>document.getElementById('listTitle').scrollIntoView({behavior:'smooth'});
+const catalogTabs=document.querySelectorAll('#catalogApp .layout > nav button[data-tab]');
+for(const button of catalogTabs){
+ button.onclick=()=>{
+  tab=button.dataset.tab;
+  if(tab==='inicio'){
+   selectedGenre='';
+   $('genreFilter').value='';
+   $('search').value='';
+   $('cineQuickQuery').value='';
+  }
+  catalogTabs.forEach(item=>item.classList.toggle('on',item===button));
+  paint();
+  if(tab==='pesquisar')$('search').focus();
+  window.scrollTo({top:0,behavior:tab==='inicio'?'instant':'smooth'});
+ };
+};$('search').oninput=paint;$('heroExplore').onclick=()=>document.getElementById('listTitle').scrollIntoView({behavior:'smooth'});
 let featuredIndex=0,heroTimer=null,initialFeaturedPicked=false,rotationPaused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Escolhe uma categoria diferente da última visita, quando houver alternativas.
 function randomFeaturedIndex(){
