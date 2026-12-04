@@ -246,6 +246,17 @@ nav button span{white-space:nowrap}nav button.on{background:#34161c}
 #detailDownload:disabled{opacity:.5}
 #detailPage .detail-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #detailPage .detail-extras button{background:transparent;border:0;padding:8px 2px;min-height:44px;font-size:14px}
+</style><style>
+#detailPlayerSlot .viewer{border:0;padding:0;background:transparent;margin:20px 0 30px}
+.viewer-brand{font-weight:900;letter-spacing:.05em;color:#f02238;font-size:14px}
+#viewerTitle{font-size:clamp(23px,5vw,40px);margin:5px 0 13px;line-height:1.15}
+#viewerDesc:empty{display:none}
+#detailPlayerSlot .pause-stage{aspect-ratio:16/9;max-width:none;border-radius:12px;background:#101014}
+#detailPlayerSlot .pause-stage:has(video.hidden){display:none}
+#detailPlayerSlot #player{height:100%;width:100%;max-height:none;object-fit:contain}
+#detailPlayerSlot #player.awaiting-play[poster]{object-fit:cover}
+#viewerStart{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(52px,10vw,76px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff80;background:#151519b8;color:white;font-size:25px;cursor:pointer}
+#viewerStart[hidden]{display:none}
 </style></head><body class="opening"><div id="welcomeScreen" style="
 position:fixed;
 inset:0;
@@ -303,7 +314,7 @@ Entrar com Google
  <ul><li>Assista aos conteúdos disponíveis no seu plano</li><li>Consulte seu acesso e vencimento</li><li>Renove manualmente, sem cobrança automática</li></ul>
  <button type="button" id="cinePremiumSubscribe" class="btn">Consultar planos e assinatura</button>
  <p class="cine-premium-footnote">Valores e pagamentos são informados na área VIP oficial do CINEFLIX.</p></div>
- </section><div id="searchArea" class="hidden"><h2>Pesquisar</h2><input id="search" class="search" placeholder="Qual filme, série ou anime você procura?" type="search" aria-label="Pesquisar títulos"></div><div class="genre-filter"><label for="genreFilter">Gêneros</label><select id="genreFilter"><option value="">Todos os gêneros</option></select></div><h2 id="listTitle">Catálogo</h2><p id="status" class="intro" role="status">Carregando catálogo…</p><div id="cards" class="grid"></div><section id="viewer" class="viewer hidden"><h2 id="viewerTitle"></h2><p id="viewerDesc"></p><div id="seasonArea" class="hidden"><h3>Temporadas e episódios</h3><div class="seasons" id="seasons"></div><div id="episodes"></div></div><div class="pause-stage" id="pauseStage"><video id="player" playsinline controls preload="metadata"></video><div class="pause-screen hidden" id="pauseScreen" aria-label="Informações do vídeo pausado"><img class="pause-cover" id="pauseCover" alt=""><div class="pause-content"><div class="pause-brand" id="pauseBrand">CINEFLIX</div><h3 class="pause-title" id="pauseTitle"></h3><p class="pause-meta" id="pauseMeta"></p><p class="pause-description" id="pauseDescription"></p><div class="pause-progress" aria-hidden="true"><span id="pauseProgressFill"></span></div><p class="pause-progress-text" id="pauseProgressText"></p><div class="pause-actions"><button type="button" id="pauseResume" class="pause-resume">▶ Continuar assistindo</button><button type="button" id="pauseEpisodes">▤ Episódios e mais</button><button type="button" id="pauseSimilar">▦ Títulos semelhantes</button></div></div></div></div></section><p class="footer">CINEFLIX • Reprodução de conteúdos disponibilizados com autorização. <a href="./admin.html">Administração</a></p></main></div>
+ </section><div id="searchArea" class="hidden"><h2>Pesquisar</h2><input id="search" class="search" placeholder="Qual filme, série ou anime você procura?" type="search" aria-label="Pesquisar títulos"></div><div class="genre-filter"><label for="genreFilter">Gêneros</label><select id="genreFilter"><option value="">Todos os gêneros</option></select></div><h2 id="listTitle">Catálogo</h2><p id="status" class="intro" role="status">Carregando catálogo…</p><div id="cards" class="grid"></div><section id="viewer" class="viewer hidden"><div class="viewer-brand">CINEFLIX</div><h2 id="viewerTitle"></h2><p id="viewerDesc"></p><div id="seasonArea" class="hidden"><h3>Temporadas e episódios</h3><div class="seasons" id="seasons"></div><div id="episodes"></div></div><div class="pause-stage" id="pauseStage"><video id="player" playsinline controls preload="metadata"></video><button type="button" id="viewerStart" aria-label="Iniciar reprodução" hidden>▶</button><div class="pause-screen hidden" id="pauseScreen" aria-label="Informações do vídeo pausado"><img class="pause-cover" id="pauseCover" alt=""><div class="pause-content"><div class="pause-brand" id="pauseBrand">CINEFLIX</div><h3 class="pause-title" id="pauseTitle"></h3><p class="pause-meta" id="pauseMeta"></p><p class="pause-description" id="pauseDescription"></p><div class="pause-progress" aria-hidden="true"><span id="pauseProgressFill"></span></div><p class="pause-progress-text" id="pauseProgressText"></p><div class="pause-actions"><button type="button" id="pauseResume" class="pause-resume">▶ Continuar assistindo</button><button type="button" id="pauseEpisodes">▤ Episódios e mais</button><button type="button" id="pauseSimilar">▦ Títulos semelhantes</button></div></div></div></div></section><p class="footer">CINEFLIX • Reprodução de conteúdos disponibilizados com autorização. <a href="./admin.html">Administração</a></p></main></div>
 <script>
 // A abertura e a restauração da sessão acontecem em paralelo.
 window.CineflixIntro=(()=>{
@@ -565,7 +576,12 @@ $('player').addEventListener('pause',()=>{
  saveWatchProgress();
  if(!suppressPauseOverlay)refreshPauseScreen();
 });
-$('player').addEventListener('play',hidePauseScreen);
+$('viewerStart').onclick=()=>{$('player').play().catch(()=>actionFeedback('Não foi possível iniciar o vídeo. Tente novamente.'))};
+$('player').addEventListener('play',()=>{
+ $('viewerStart').hidden=true;
+ $('player').classList.remove('awaiting-play');
+ hidePauseScreen();
+});
 $('player').addEventListener('ended',hidePauseScreen);
 
 
@@ -582,6 +598,10 @@ function showVideo(url,title,resume=false){
  const safe=https(url);if(!safe)return alert('Este vídeo ainda não tem um link HTTPS autorizado.');
  if(currentVideo)saveWatchProgress();
  const player=$('player');suppressPauseOverlay=true;hidePauseScreen();player.pause();currentVideo=safe;player.classList.remove('hidden');
+ const poster=https(chosen?.banner)||https(chosen?.capa)||https(chosen?.poster);
+ if(poster)player.poster=poster;else player.removeAttribute('poster');
+ player.classList.add('awaiting-play');
+ $('viewerStart').hidden=false;
  player.src=safe;$('viewerTitle').textContent=title;$('viewer').classList.remove('hidden');suppressPauseOverlay=false;
  const saved=resume?progressOf(chosen):null;
  if(saved?.url===safe){
@@ -639,7 +659,7 @@ function openItem(x){
  const art=https(x.banner)||https(x.capa);$('detailArt').hidden=!art;if(art)$('detailArt').src=art;else $('detailArt').removeAttribute('src');
  $('viewerTitle').textContent=x.titulo||'Sem título';$('viewerDesc').textContent='';
  const eps=episodes(x),show=eps.length>0;
- $('seasonArea').classList.toggle('hidden',!show);suppressPauseOverlay=true;hidePauseScreen();$('player').pause();currentVideo='';$('player').removeAttribute('src');$('player').load();$('player').classList.add('hidden');
+ $('seasonArea').classList.toggle('hidden',!show);suppressPauseOverlay=true;hidePauseScreen();$('player').pause();currentVideo='';$('viewerStart').hidden=true;$('player').removeAttribute('poster');$('player').removeAttribute('src');$('player').load();$('player').classList.add('hidden');
  $('detailPlayerSlot').append($('viewer'));$('viewer').classList.toggle('hidden',!show);suppressPauseOverlay=false;
  if(show)showSeasons(x,eps);
  const playable=eps.find(e=>https(e.video));$('detailPlay').disabled=show?!playable:!https(x.video);
