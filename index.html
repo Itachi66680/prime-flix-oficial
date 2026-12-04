@@ -229,6 +229,23 @@ nav button span{white-space:nowrap}nav button.on{background:#34161c}
 .cine-social-instagram{background:radial-gradient(circle at 26% 100%,#ffda79,#f77737 28%,#d62976 53%,#962fbf 79%,#4f5bd5)}
 .cine-social-whatsapp{background:#25d366}
 .cine-social-links a:focus-visible{outline:3px solid white;outline-offset:2px}
+</style><style>
+#detailPage .detail-hero{display:block;min-height:0;background:#080808}
+#detailPage .detail-hero:after{display:none}
+#detailPage .detail-poster{position:relative;width:100%;max-width:720px;aspect-ratio:1/1;margin:auto;background:#141418}
+#detailPage .detail-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808,transparent 35%,transparent 82%,#0005)}
+#detailPage .detail-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:auto}
+#detailPage .detail-header{max-width:720px;margin:auto;padding:14px}
+#detailPage .detail-back{display:grid;place-items:center;cursor:pointer;background:#212124c9;color:white}
+#detailPage .detail-copy{position:relative;max-width:720px;margin:-36px auto 0;padding:0 20px 12px}
+#detailPage .detail-tagline{display:none}
+#detailPage .detail-copy h1{font-size:clamp(27px,6vw,46px);margin:0 0 8px}
+#detailPage .detail-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0}
+#detailPage .detail-actions .btn{width:100%;max-width:none;margin:0;min-height:46px}
+#detailDownload{background:#303033;color:white}
+#detailDownload:disabled{opacity:.5}
+#detailPage .detail-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#detailPage .detail-extras button{background:transparent;border:0;padding:8px 2px;min-height:44px;font-size:14px}
 </style></head><body class="opening"><div id="welcomeScreen" style="
 position:fixed;
 inset:0;
@@ -321,7 +338,7 @@ window.CineflixIntro=(()=>{
  return {setUser,authError,unlock(){},get ready(){return finished&&known&&!!user;}};
 })();
 </script>
-<section id="detailPage" class="detail-page hidden" aria-label="Detalhes do título" tabindex="-1"><header class="detail-header"><button id="detailBack" class="detail-back" aria-label="Voltar ao catálogo">←</button><span class="detail-brand">CINEFLIX</span><span aria-hidden="true" style="width:44px"></span></header><div class="detail-hero"><img id="detailArt" class="detail-art" alt=""><div class="detail-copy"><div class="detail-label">CINEFLIX • EM DESTAQUE</div><div id="detailTagline" class="detail-tagline"></div><h1 id="detailTitle"></h1><p id="detailMeta" class="detail-meta"></p><div class="detail-actions"><button id="detailPlay" class="btn detail-play">▶ Assistir</button><button id="detailFav" class="btn alt">＋ Minha lista</button></div><div id="detailProgressWrap" class="detail-progress-wrap hidden"><div class="detail-progress-rail"><div class="detail-progress-fill" id="detailProgressFill"></div></div><p id="detailProgressLabel" class="detail-progress-label"></p></div><div class="detail-extras"><button type="button" id="detailDownload">⬇ Baixar</button><button type="button" id="detailRate">☆ Avaliar</button><button type="button" id="detailShare">↗ Compartilhar</button><button type="button" id="detailReport">⚑ Denunciar</button></div><p id="detailFeedback" class="detail-feedback" role="status"></p><p id="detailDesc" class="detail-description"></p></div></div><div id="detailContent" class="detail-content"><div id="detailPlayerSlot"></div><div id="detailRecommendationsWrap"><h2>Você também pode gostar</h2><div id="detailRecommendations" class="detail-recommendations"></div></div></div></section><script type="module">
+<section id="detailPage" class="detail-page hidden" aria-label="Detalhes do título" tabindex="-1"><header class="detail-header"><button id="detailBack" class="detail-back" aria-label="Voltar ao catálogo">←</button><button type="button" id="detailShare" class="detail-back" aria-label="Compartilhar título">↥</button></header><div class="detail-hero"><div class="detail-poster"><img id="detailArt" class="detail-art" alt=""></div><div class="detail-copy"><div id="detailTagline" class="detail-tagline"></div><h1 id="detailTitle"></h1><p id="detailMeta" class="detail-meta"></p><div class="detail-actions"><button id="detailPlay" class="btn detail-play">▶ Assistir</button><button type="button" id="detailDownload" class="btn alt">↓ Download</button></div><div id="detailProgressWrap" class="detail-progress-wrap hidden"><div class="detail-progress-rail"><div class="detail-progress-fill" id="detailProgressFill"></div></div><p id="detailProgressLabel" class="detail-progress-label"></p></div><div class="detail-extras"><button type="button" id="detailFav">＋ Minha lista</button><button type="button" id="detailRate">☆ Avaliar</button><button type="button" id="detailReport">⚑ Denunciar</button></div><p id="detailFeedback" class="detail-feedback" role="status"></p><p id="detailDesc" class="detail-description"></p></div></div><div id="detailContent" class="detail-content"><div id="detailPlayerSlot"></div><div id="detailRecommendationsWrap"><h2>Você também pode gostar</h2><div id="detailRecommendations" class="detail-recommendations"></div></div></div></section><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
 import {getFirestore,collection,doc,addDoc,setDoc,getDoc,serverTimestamp,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
@@ -559,7 +576,7 @@ function updateDetailProgress(){
  $('detailProgressWrap').classList.toggle('hidden',!p);
  $('detailProgressFill').style.width=ratio+'%';
  $('detailProgressLabel').textContent=p?'Você assistiu '+ratio+'% • Continue de onde parou':'';
- $('detailPlay').textContent=p?'▶ Continuar assistindo':episodes(chosen).length?'▶ Assistir episódio':'▶ Assistir';
+ $('detailPlay').textContent=p?'▶ Continuar assistindo':episodes(chosen).length?'▶ Assistir episódio':'▶ Assistir agora';
 }
 function showVideo(url,title,resume=false){
  const safe=https(url);if(!safe)return alert('Este vídeo ainda não tem um link HTTPS autorizado.');
@@ -626,7 +643,7 @@ function openItem(x){
  $('detailPlayerSlot').append($('viewer'));$('viewer').classList.toggle('hidden',!show);suppressPauseOverlay=false;
  if(show)showSeasons(x,eps);
  const playable=eps.find(e=>https(e.video));$('detailPlay').disabled=show?!playable:!https(x.video);
- $('detailPlay').textContent=show?'▶ Assistir episódio':'▶ Assistir';
+ $('detailPlay').textContent=show?'▶ Assistir episódio':'▶ Assistir agora';
  if($('detailPlay').disabled)$('detailPlay').textContent='Em breve';
  $('detailPlay').onclick=()=>{const p=progressOf(x);if(p?.url&&https(p.url))showVideo(p.url,p.title||x.titulo,true);else if(show&&playable)showVideo(playable.video,(x.titulo||'')+' — T'+playable.temporada+' E'+playable.numero);else showVideo(x.video,x.titulo)};
  $('detailDownload').disabled=x.downloadAutorizado!==true||!https(x.video);
@@ -638,7 +655,7 @@ function openItem(x){
  $('detailPage').classList.remove('hidden');document.body.classList.add('title-open');document.querySelector('#catalogApp .layout').inert=true;document.querySelector('#catalogApp .top').inert=true;$('detailPage').scrollTop=0;$('detailBack').focus({preventScroll:true});
 }
 $('detailFav').onclick=()=>{if(!chosen)return;favs.has(chosen.id)?favs.delete(chosen.id):favs.add(chosen.id);localStorage.setItem(favKey,JSON.stringify([...favs]));updateDetailFav();paint()};
-function showSeasons(x,eps){let seasons=[...new Set(eps.map(e=>Number(e.temporada)))].sort((a,b)=>a-b);if(!seasons.includes(season))season=seasons[0];$('seasons').replaceChildren();for(let s of seasons){let b=document.createElement('button');b.className='season'+(s===season?' on':'');b.textContent='Temporada '+s;b.onclick=()=>{season=s;showSeasons(x,eps)};$('seasons').append(b)}$('episodes').replaceChildren();for(let ep of eps.filter(e=>Number(e.temporada)===season)){let row=document.createElement('div');row.className='episode';let text=document.createElement('span');text.textContent='Episódio '+ep.numero+(ep.titulo?' — '+ep.titulo:'');let b=document.createElement('button');b.className='btn';b.textContent='▶ Assistir';b.disabled=!https(ep.video);b.onclick=()=>showVideo(ep.video,(x.titulo||'')+' — T'+season+' E'+ep.numero);row.append(text,b);$('episodes').append(row)}}
+function showSeasons(x,eps){let seasons=[...new Set(eps.map(e=>Number(e.temporada)))].sort((a,b)=>a-b);if(!seasons.includes(season))season=seasons[0];$('seasons').replaceChildren();for(let s of seasons){let b=document.createElement('button');b.className='season'+(s===season?' on':'');b.textContent='Temporada '+s;b.onclick=()=>{season=s;showSeasons(x,eps)};$('seasons').append(b)}$('episodes').replaceChildren();for(let ep of eps.filter(e=>Number(e.temporada)===season)){let row=document.createElement('div');row.className='episode';let text=document.createElement('span');text.textContent='Episódio '+ep.numero+(ep.titulo?' — '+ep.titulo:'');let b=document.createElement('button');b.className='btn';b.textContent='▶ Assistir agora';b.disabled=!https(ep.video);b.onclick=()=>showVideo(ep.video,(x.titulo||'')+' — T'+season+' E'+ep.numero);row.append(text,b);$('episodes').append(row)}}
 const featuredPosters = new Map([
  ['minha culpa', 'https://streamingfilter.com/img/w500/w46Vw536HwNnEzOa7J24YH9DPRS.webp'],
  ['moana 2026', 'https://lumiere-a.akamaihd.net/v1/images/p_disneymovies_moana_live_action_b031919e.jpeg'],
@@ -717,7 +734,7 @@ function makeCard(x,number=null){
  const name=document.createElement('h3');name.textContent=x.titulo||'Sem título';
  const meta=document.createElement('p');meta.className='meta';meta.textContent=[x.categoria||'Conteúdo',...getGenres(x)].join(' • ');
  const actions=document.createElement('div');actions.className='actions';
- const watch=document.createElement('button');watch.className='btn';watch.textContent=p?'▶ Continuar':'▶ Assistir';watch.onclick=()=>openItem(x);actions.append(watch);
+ const watch=document.createElement('button');watch.className='btn';watch.textContent=p?'▶ Continuar':'▶ Assistir agora';watch.onclick=()=>openItem(x);actions.append(watch);
  body.append(name);const age=ageBadge(x);if(age)body.append(age);body.append(meta,actions);card.append(pic,body);return card;
 }
 function paint(){
