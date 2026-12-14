@@ -24,8 +24,8 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
 <div class="status" id="status">▣　Sistema de análise em espera · nenhum dado conectado</div>
 <button class="primary" id="simulate">▶　GERAR CENÁRIO DE TESTE</button>
 <div class="subcard"><div class="symbol">◉</div><div><strong>Análise demonstrativa</strong><span class="muted">Sem corretora e sem operações reais</span></div><span class="tag">ATIVA</span></div>
-<div class="section-title"><h3>Meta de aprendizado</h3><span class="muted" id="goalLabel">0%</span></div><div class="goalbar"><span id="goalFill"></span></div><div class="muted" style="font-size:13px">A meta acompanha apenas os cenários fictícios gerados neste aparelho.</div>
-<div class="chart"><div class="chart-head"><span class="muted">Evolução dos cenários</span><span class="muted" id="scenarioCount">0 registros</span></div><div class="chart-value" id="chartTotal">R$ 0,00</div><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfico de simulação"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10d69a" stop-opacity=".35"/><stop offset="1" stop-color="#10d69a" stop-opacity="0"/></linearGradient></defs><path id="areaPath" d="M0 140 L600 140 L600 160 L0 160Z" fill="url(#area)"/><path id="linePath" d="M0 140 L600 140" fill="none" stroke="#10d69a" stroke-width="3" stroke-linecap="round"/></svg><div class="muted" style="font-size:12px">Os valores são inventados para demonstração e não representam previsão de mercado.</div></div>
+<div class="section-title"><h3>Meta de aprendizado</h3><span class="muted" id="goalLabel">0%</span></div><div class="goalbar"><span id="goalFill"></span></div><div class="muted" style="font-size:13px">A meta acompanha somente uma simulação fictícia; ganhos não são reais nem garantidos.</div>
+<div class="chart"><div class="chart-head"><span class="muted">Evolução ao vivo · simulação</span><span class="pill"><i class="dot"></i> AO VIVO</span></div><div class="chart-head" style="margin-top:8px"><span class="muted" id="scenarioCount">0 registros</span><span class="muted" id="winLoss">0 ganhos · 0 perdas</span></div><div class="chart-value" id="chartTotal">R$ 0,00</div><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfico de simulação"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10d69a" stop-opacity=".35"/><stop offset="1" stop-color="#10d69a" stop-opacity="0"/></linearGradient></defs><path id="areaPath" d="M0 140 L600 140 L600 160 L0 160Z" fill="url(#area)"/><path id="linePath" d="M0 140 L600 140" fill="none" stroke="#10d69a" stroke-width="3" stroke-linecap="round"/></svg><div class="muted" style="font-size:12px">Gráfico automático fictício: há mais resultados positivos neste cenário de demonstração. Isso não representa probabilidades nem previsão de mercado.</div></div>
 <div class="section-title"><h3>Resumo</h3></div><div class="grid"><div class="tile"><span class="muted">Cenários criados</span><b id="tileCount">0</b><p>Registros locais de teste.</p></div><div class="tile"><span class="muted">Resultado acumulado</span><b id="tileTotal">R$ 0,00</b><p>Valor fictício, sem dinheiro real.</p></div><div class="tile"><span class="muted">Conexões externas</span><b>0</b><p>Nenhuma conta financeira conectada.</p></div></div>
 </section>
 <section id="lessons" class="page"><div class="section-title"><h3>Aulas</h3><span class="pill">EDUCACIONAL</span></div><div class="grid"><article class="tile"><b>O que é risco?</b><p>Entenda por que resultados podem variar e por que não existe lucro garantido.</p></article><article class="tile"><b>Como ler um gráfico</b><p>Conheça preço, período, tendência e volume em exemplos fictícios.</p></article><article class="tile"><b>Planejamento</b><p>Aprenda conceitos de orçamento e organização financeira.</p></article></div></section>
@@ -36,6 +36,65 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
 </div>
 <nav class="bottom" aria-label="Navegação principal"><button class="active" data-page="home"><span>⌂</span>Início</button><button data-page="lessons"><span>▱</span>Aulas</button><button data-page="news"><span>▤</span>Notícias</button><button data-page="profile"><span>♙</span>Perfil</button></nav>
 <script>
-(()=>{const $=id=>document.getElementById(id);let total=0,records=[];const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});function draw(){const count=records.length;$('balance').textContent=money(0);$('profit').textContent=money(total);$('count').textContent=count+' cenários';$('scenarioCount').textContent=count+' registros';$('chartTotal').textContent=money(total);$('tileCount').textContent=count;$('tileTotal').textContent=money(total);$('goalLabel').textContent=Math.min(100,count*10)+'%';$('goalFill').style.width=Math.min(100,count*10)+'%';if(!count){$('linePath').setAttribute('d','M0 140 L600 140');$('areaPath').setAttribute('d','M0 140 L600 140 L600 160 L0 160Z');return}const vals=[0,...records.map(r=>r.value)];const min=Math.min(0,...vals),max=Math.max(1,...vals),range=max-min||1;const pts=vals.map((v,i)=>[i*600/(vals.length-1),140-(v-min)/range*115]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');$('linePath').setAttribute('d',d);$('areaPath').setAttribute('d',d+' L600 160 L0 160Z')};$('simulate').addEventListener('click',()=>{const value=Math.round((Math.random()*200-100)*100)/100;records.push({value});total+=value;$('status').textContent='Cenário fictício gerado. Nenhuma operação foi executada.';draw()});$('refresh').addEventListener('click',()=>{$('status').textContent='Painel atualizado. Modo de demonstração continua ativo.';draw()});document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(btn.dataset.page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b===btn));window.scrollTo({top:0,behavior:'smooth'})}));$('saveName').addEventListener('click',()=>{$('profileMsg').textContent=$('nickname').value.trim()?'Nome salvo somente nesta sessão.':'Digite um nome primeiro.'});$('installInfo').addEventListener('click',()=>$('status').textContent='Versão de testes aberta no navegador.');draw()})();
+(()=> {
+ const $=id=>document.getElementById(id);
+ let total=0, records=[], wins=0, losses=0, started=false;
+ const startingBalance=1000;
+ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ function draw(){
+  const count=records.length;
+  $('balance').textContent=money(startingBalance+total);
+  $('profit').textContent=(total>=0?'+ ':'− ')+money(Math.abs(total));
+  $('profit').style.color=total>=0?'#10d69a':'#ff7185';
+  $('count').textContent=count+' cenários';
+  $('scenarioCount').textContent=count+' registros';
+  $('winLoss').textContent=wins+' ganhos · '+losses+' perdas';
+  $('chartTotal').textContent=(total>=0?'+ ':'− ')+money(Math.abs(total));
+  $('chartTotal').style.color=total>=0?'#10d69a':'#ff7185';
+  $('tileCount').textContent=count;
+  $('tileTotal').textContent=money(total);
+  $('goalLabel').textContent=Math.min(100,Math.max(0,Math.round((total+100)/5)))+'%';
+  $('goalFill').style.width=Math.min(100,Math.max(0,(total+100)/5))+'%';
+  const vals=[0,...records.slice(-30).map(r=>r.total)];
+  if(vals.length<2)return;
+  const min=Math.min(-15,...vals),max=Math.max(15,...vals),range=max-min||1;
+  const pts=vals.map((v,i)=>[i*600/(vals.length-1),145-(v-min)/range*125]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  $('linePath').setAttribute('d',d);
+  $('areaPath').setAttribute('d',d+' L600 160 L0 160Z');
+  $('linePath').setAttribute('stroke',total>=0?'#10d69a':'#ff7185');
+ }
+ function nextScenario(){
+  // Cenário propositalmente ilustrativo: 7 em cada 10 resultados são positivos.
+  // Essa proporção é inventada para a demonstração e não descreve o mercado real.
+  const win=Math.random()<0.70;
+  const change=win ? +(3+Math.random()*22).toFixed(2) : -(4+Math.random()*17).toFixed(2);
+  total=+(total+change).toFixed(2);
+  if(win)wins++;else losses++;
+  records.push({change,total});
+  if(records.length>30)records.shift();
+  $('status').textContent=(win?'▲ Resultado positivo':'▼ Resultado negativo')+' no cenário fictício: '+(change>0?'+':'')+money(change)+'. Nenhuma operação real foi executada.';
+  draw();
+ }
+ $('simulate').addEventListener('click',nextScenario);
+ $('refresh').addEventListener('click',()=>{
+  $('status').textContent='Simulação atualizada. Os cenários continuam sendo gerados automaticamente.';
+  if(!started)nextScenario(); else draw();
+ });
+ document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $(btn.dataset.page).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b===btn));
+  window.scrollTo({top:0,behavior:'smooth'});
+ }));
+ $('saveName').addEventListener('click',()=>{
+  $('profileMsg').textContent=$('nickname').value.trim()?'Nome salvo somente nesta sessão.':'Digite um nome primeiro.';
+ });
+ $('installInfo').addEventListener('click',()=>$('status').textContent='Versão de testes aberta no navegador.');
+ draw();
+ // Atualização contínua enquanto a página estiver aberta.
+ setTimeout(()=>{nextScenario();started=true;},700);
+ setInterval(()=>{if(!document.hidden)nextScenario();},1800);
+})();
 </script>
 </body></html>
