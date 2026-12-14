@@ -16,16 +16,16 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">N</div><h1>NOVAS <span>X</span></h1></div><div class="top-actions"><span class="online"><i class="dot"></i> SISTEMA ONLINE</span><button class="iconbtn" id="refresh" aria-label="Atualizar">↻</button></div></header>
+<header class="top"><div class="brand"><div class="mark">N</div><h1>NOVAS <span>X</span></h1></div><div class="top-actions"><span class="online"><i class="dot"></i> DEMO ONLINE</span><button class="iconbtn" id="refresh" aria-label="Atualizar">↻</button></div></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div class="pill">● MODO DE SIMULAÇÃO</div><h2>Inteligência <span>sempre ativa</span></h2><p class="muted">Ambiente demonstrativo para aprender a interpretar indicadores.</p><button class="install" id="installInfo">▣　NOVAS X · versão de testes</button></div>
+<div class="hero"><div class="pill">● SIMULAÇÃO AO VIVO</div><h2>Inteligência <span>sempre ativa</span></h2><p class="muted">Ambiente demonstrativo para aprender a interpretar indicadores.</p><button class="install" id="installInfo">▣　NOVAS X · versão de testes</button></div>
 <div class="card balance"><div class="balance-label muted">▣　Saldo demonstrativo</div><div class="balance-value" id="balance">R$ 0,00</div><div class="cycle"><div><span class="muted">Resultado do cenário</span><strong id="profit">R$ 0,00</strong></div><div style="text-align:right"><small>SIMULAÇÃO</small><br><b id="count">0 cenários</b></div></div></div>
 <div class="status" id="status">▣　Sistema de análise em espera · nenhum dado conectado</div>
 <button class="primary" id="simulate">▶　GERAR CENÁRIO DE TESTE</button>
 <div class="subcard"><div class="symbol">◉</div><div><strong>Análise demonstrativa</strong><span class="muted">Sem corretora e sem operações reais</span></div><span class="tag">ATIVA</span></div>
 <div class="section-title"><h3>Meta de aprendizado</h3><span class="muted" id="goalLabel">0%</span></div><div class="goalbar"><span id="goalFill"></span></div><div class="muted" style="font-size:13px">A meta acompanha somente uma simulação fictícia; ganhos não são reais nem garantidos.</div>
-<div class="chart"><div class="chart-head"><span class="muted">Evolução ao vivo · simulação</span><span class="pill"><i class="dot"></i> AO VIVO</span></div><div class="chart-head" style="margin-top:8px"><span class="muted" id="scenarioCount">0 registros</span><span class="muted" id="winLoss">0 ganhos · 0 perdas</span></div><div class="chart-value" id="chartTotal">R$ 0,00</div><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfico de simulação"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10d69a" stop-opacity=".35"/><stop offset="1" stop-color="#10d69a" stop-opacity="0"/></linearGradient></defs><path id="areaPath" d="M0 140 L600 140 L600 160 L0 160Z" fill="url(#area)"/><path id="linePath" d="M0 140 L600 140" fill="none" stroke="#10d69a" stroke-width="3" stroke-linecap="round"/></svg><div class="muted" style="font-size:12px">Gráfico automático fictício: há mais resultados positivos neste cenário de demonstração. Isso não representa probabilidades nem previsão de mercado.</div></div>
+<div class="chart"><div class="chart-head"><span class="muted">Evolução ao vivo · simulação</span><span class="pill"><i class="dot"></i> AO VIVO</span></div><div class="chart-head" style="margin-top:8px"><span class="muted" id="scenarioCount">0 registros</span><span class="muted" id="winLoss">0 ganhos · 0 perdas</span></div><div class="chart-value" id="chartTotal">R$ 0,00</div><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfico de simulação"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10d69a" stop-opacity=".35"/><stop offset="1" stop-color="#10d69a" stop-opacity="0"/></linearGradient></defs><path id="areaPath" d="M0 140 L600 140 L600 160 L0 160Z" fill="url(#area)"/><path id="linePath" d="M0 140 L600 140" fill="none" stroke="#10d69a" stroke-width="3" stroke-linecap="round"/></svg><div class="muted" style="font-size:12px">Demonstração fictícia: ganhos e perdas são gerados aleatoriamente. Não são operações reais nem previsão de mercado.</div></div>
 <div class="section-title"><h3>Resumo</h3></div><div class="grid"><div class="tile"><span class="muted">Cenários criados</span><b id="tileCount">0</b><p>Registros locais de teste.</p></div><div class="tile"><span class="muted">Resultado acumulado</span><b id="tileTotal">R$ 0,00</b><p>Valor fictício, sem dinheiro real.</p></div><div class="tile"><span class="muted">Conexões externas</span><b>0</b><p>Nenhuma conta financeira conectada.</p></div></div>
 </section>
 <section id="lessons" class="page"><div class="section-title"><h3>Aulas</h3><span class="pill">EDUCACIONAL</span></div><div class="grid"><article class="tile"><b>O que é risco?</b><p>Entenda por que resultados podem variar e por que não existe lucro garantido.</p></article><article class="tile"><b>Como ler um gráfico</b><p>Conheça preço, período, tendência e volume em exemplos fictícios.</p></article><article class="tile"><b>Planejamento</b><p>Aprenda conceitos de orçamento e organização financeira.</p></article></div></section>
@@ -38,49 +38,72 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
 <script>
 (()=> {
  const $=id=>document.getElementById(id);
- let total=0, records=[], wins=0, losses=0, started=false;
+ const KEY='novasx-demo-state-v2';
  const startingBalance=1000;
  const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ let total=0,records=[],wins=0,losses=0,timer=null,active=!document.hidden;
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved){total=Number(saved.total)||0;records=Array.isArray(saved.records)?saved.records.slice(-30):[];wins=Number(saved.wins)||0;losses=Number(saved.losses)||0;}
+ }catch(e){}
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify({total,records,wins,losses}));}catch(e){}}
  function draw(){
-  const count=records.length;
+  const count=wins+losses;
   $('balance').textContent=money(startingBalance+total);
-  $('profit').textContent=(total>=0?'+ ':'− ')+money(Math.abs(total));
-  $('profit').style.color=total>=0?'#10d69a':'#ff7185';
+  $('profit').textContent=(total>=0?'+':'−')+' '+money(Math.abs(total));
+  $('profit').style.color=total>=0?'#10d69a':'#ff5268';
   $('count').textContent=count+' cenários';
   $('scenarioCount').textContent=count+' registros';
   $('winLoss').textContent=wins+' ganhos · '+losses+' perdas';
-  $('chartTotal').textContent=(total>=0?'+ ':'− ')+money(Math.abs(total));
-  $('chartTotal').style.color=total>=0?'#10d69a':'#ff7185';
+  $('chartTotal').textContent=(total>=0?'+':'−')+' '+money(Math.abs(total));
+  $('chartTotal').style.color=total>=0?'#10d69a':'#ff5268';
   $('tileCount').textContent=count;
-  $('tileTotal').textContent=money(total);
+  $('tileTotal').textContent=(total>=0?'+':'−')+' '+money(Math.abs(total));
+  $('tileTotal').style.color=total>=0?'#10d69a':'#ff5268';
   $('goalLabel').textContent=Math.min(100,Math.max(0,Math.round((total+100)/5)))+'%';
   $('goalFill').style.width=Math.min(100,Math.max(0,(total+100)/5))+'%';
-  const vals=[0,...records.slice(-30).map(r=>r.total)];
+  const vals=[0,...records.map(r=>r.total)];
   if(vals.length<2)return;
-  const min=Math.min(-15,...vals),max=Math.max(15,...vals),range=max-min||1;
+  const min=Math.min(-60,...vals),max=Math.max(60,...vals),range=max-min||1;
   const pts=vals.map((v,i)=>[i*600/(vals.length-1),145-(v-min)/range*125]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   $('linePath').setAttribute('d',d);
   $('areaPath').setAttribute('d',d+' L600 160 L0 160Z');
-  $('linePath').setAttribute('stroke',total>=0?'#10d69a':'#ff7185');
+  $('linePath').setAttribute('stroke',total>=0?'#10d69a':'#ff5268');
  }
  function nextScenario(){
-  // Cenário propositalmente ilustrativo: 7 em cada 10 resultados são positivos.
-  // Essa proporção é inventada para a demonstração e não descreve o mercado real.
+  if(!active)return;
+  // Dados fictícios, apenas para demonstrar mudanças de cor e do gráfico.
   const win=Math.random()<0.70;
-  const change=win ? +(3+Math.random()*22).toFixed(2) : -(4+Math.random()*17).toFixed(2);
+  const change=win?+(3+Math.random()*22).toFixed(2):-54.99;
   total=+(total+change).toFixed(2);
   if(win)wins++;else losses++;
-  records.push({change,total});
-  if(records.length>30)records.shift();
-  $('status').textContent=(win?'▲ Resultado positivo':'▼ Resultado negativo')+' no cenário fictício: '+(change>0?'+':'')+money(change)+'. Nenhuma operação real foi executada.';
-  draw();
+  records.push({change,total,win});
+  if(records.length>30)records=records.slice(-30);
+  const amount=(change>0?'+':'−')+' '+money(Math.abs(change));
+  $('status').textContent=(win?'▲ GANHO SIMULADO ':'▼ PERDA SIMULADA ')+amount+' · nenhum dinheiro real foi movimentado.';
+  $('status').style.borderLeftColor=win?'#10d69a':'#ff5268';
+  persist();draw();
  }
- $('simulate').addEventListener('click',nextScenario);
- $('refresh').addEventListener('click',()=>{
-  $('status').textContent='Simulação atualizada. Os cenários continuam sendo gerados automaticamente.';
-  if(!started)nextScenario(); else draw();
- });
+ function start(){
+  if(timer!==null)return;
+  active=true;
+  $('status').textContent='● SIMULAÇÃO AO VIVO · atualizando enquanto esta página estiver aberta.';
+  $('status').style.borderLeftColor='#10d69a';
+  timer=setInterval(nextScenario,1800);
+ }
+ function stop(){
+  active=false;
+  if(timer!==null){clearInterval(timer);timer=null;}
+  persist();
+  $('status').textContent='Ⅱ SIMULAÇÃO PAUSADA · saldo e resultado mantidos.';
+  $('status').style.borderLeftColor='#7186aa';
+ }
+ $('simulate').addEventListener('click',()=>{if(active)nextScenario();});
+ $('refresh').addEventListener('click',()=>{if(active){nextScenario();}else{$('status').textContent='Simulação pausada. Volte à página para continuar.';}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('pageshow',()=>{if(!document.hidden)start();});
  document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   $(btn.dataset.page).classList.add('active');
@@ -90,11 +113,9 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
  $('saveName').addEventListener('click',()=>{
   $('profileMsg').textContent=$('nickname').value.trim()?'Nome salvo somente nesta sessão.':'Digite um nome primeiro.';
  });
- $('installInfo').addEventListener('click',()=>$('status').textContent='Versão de testes aberta no navegador.');
+ $('installInfo').addEventListener('click',()=>$('status').textContent='NOVAS X · demonstração educacional aberta.');
  draw();
- // Atualização contínua enquanto a página estiver aberta.
- setTimeout(()=>{nextScenario();started=true;},700);
- setInterval(()=>{if(!document.hidden)nextScenario();},1800);
+ if(!document.hidden)start();
 })();
 </script>
 </body></html>
