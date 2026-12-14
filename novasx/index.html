@@ -20,7 +20,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
 <main>
 <section id="home" class="page active">
 <div class="hero"><div class="pill">● SIMULAÇÃO AO VIVO</div><h2>Inteligência <span>sempre ativa</span></h2><p class="muted">Ambiente demonstrativo para aprender a interpretar indicadores.</p><button class="install" id="installInfo">▣　NOVAS X · versão de testes</button></div>
-<div class="card balance"><div class="balance-label muted">▣　Saldo demonstrativo</div><div class="balance-value" id="balance">R$ 0,00</div><div class="cycle"><div><span class="muted">Resultado do cenário</span><strong id="profit">R$ 0,00</strong></div><div style="text-align:right"><small>SIMULAÇÃO</small><br><b id="count">0 cenários</b></div></div></div>
+<div class="card balance"><div class="balance-label muted">▣　Saldo demonstrativo · fixo</div><div class="balance-value" id="balance">R$ 0,00</div><div class="cycle"><div><span class="muted">Resultado registrado · fixo</span><strong id="profit">R$ 0,00</strong></div><div style="text-align:right"><small>SIMULAÇÃO</small><br><b id="count">0 cenários</b></div></div></div>
 <div class="status" id="status">▣　Sistema de análise em espera · nenhum dado conectado</div>
 <button class="primary" id="simulate">▶　GERAR CENÁRIO DE TESTE</button>
 <div class="subcard"><div class="symbol">◉</div><div><strong>Análise demonstrativa</strong><span class="muted">Sem corretora e sem operações reais</span></div><span class="tag">ATIVA</span></div>
@@ -47,12 +47,15 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:a
   if(saved){total=Number(saved.total)||0;records=Array.isArray(saved.records)?saved.records.slice(-30):[];wins=Number(saved.wins)||0;losses=Number(saved.losses)||0;}
  }catch(e){}
  function persist(){try{localStorage.setItem(KEY,JSON.stringify({total,records,wins,losses}));}catch(e){}}
+ // Cartão de saldo congelado no momento em que a página é aberta.
+ const openingTotal=total;
+ const openingCount=wins+losses;
+ $('balance').textContent=money(startingBalance+openingTotal);
+ $('profit').textContent=(openingTotal>=0?'+':'−')+' '+money(Math.abs(openingTotal));
+ $('profit').style.color=openingTotal>=0?'#10d69a':'#ff5268';
+ $('count').textContent=openingCount+' cenários';
  function draw(){
   const count=wins+losses;
-  $('balance').textContent=money(startingBalance+total);
-  $('profit').textContent=(total>=0?'+':'−')+' '+money(Math.abs(total));
-  $('profit').style.color=total>=0?'#10d69a':'#ff5268';
-  $('count').textContent=count+' cenários';
   $('scenarioCount').textContent=count+' registros';
   $('winLoss').textContent=wins+' ganhos · '+losses+' perdas';
   $('chartTotal').textContent=(total>=0?'+':'−')+' '+money(Math.abs(total));
